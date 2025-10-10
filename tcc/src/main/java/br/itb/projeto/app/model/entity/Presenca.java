@@ -1,6 +1,7 @@
 package br.itb.projeto.app.model.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "Presenca")
@@ -10,54 +11,35 @@ public class Presenca {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private boolean presente;
+    private LocalDateTime dataCadastro;
+    private String statusPresenca;
 
-    // Relacionamento com Usuario
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
 
-    // Relacionamento com Evento
     @ManyToOne
     @JoinColumn(name = "evento_id")
     private Evento evento;
 
-    // Construtor padrão
     public Presenca() {
-        this.presente = true;
+        this.statusPresenca = "CONFIRMADO";
+        this.dataCadastro = LocalDateTime.now();
     }
 
     // Getters e Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public Long getId() {
-        return id;
-    }
+    public LocalDateTime getDataCadastro() { return dataCadastro; }
+    public void setDataCadastro(LocalDateTime dataCadastro) { this.dataCadastro = dataCadastro; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getStatusPresenca() { return statusPresenca; }
+    public void setStatusPresenca(String statusPresenca) { this.statusPresenca = statusPresenca; }
 
-    public boolean isPresente() {
-        return presente;
-    }
+    public Usuario getUsuario() { return usuario; }
+    public void setUsuario(Usuario usuario) { this.usuario = usuario; }
 
-    public void setPresente(boolean presente) {
-        this.presente = presente;
-    }
-
-    public Usuario getUsuario() {
-        return usuario;
-    }
-
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
-    }
-
-    public Evento getEvento() {
-        return evento;
-    }
-
-    public void setEvento(Evento evento) {
-        this.evento = evento;
-    }
+    public Evento getEvento() { return evento; }
+    public void setEvento(Evento evento) { this.evento = evento; }
 }

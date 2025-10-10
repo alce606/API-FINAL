@@ -46,4 +46,6 @@ public class PresencaController {
         Presenca _presenca = presencaService.save(presenca);
         return ResponseEntity.ok().body("Presença cadastrada com sucesso!");
     }
+    
+
 }

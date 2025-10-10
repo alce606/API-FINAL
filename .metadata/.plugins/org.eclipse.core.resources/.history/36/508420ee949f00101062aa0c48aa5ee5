@@ -1,0 +1,39 @@
+package br.itb.projeto.app.model.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+public class Mensagem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private LocalDateTime dataMensagem;
+
+    @Column(nullable = false, length = 100)
+    private String nome;
+
+    @Column(nullable = false, length = 100)
+    private String email;
+
+    @Column(length = 20)
+    private String telefone;
+
+    @Column(nullable = false, length = 400)
+    private String texto;
+
+    @Column(nullable = false, length = 500)
+    private String resposta;
+
+    @Column(nullable = false, length = 10)
+    private String statusMensagem;
+
+    @ManyToOne
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
+
+    // Getters e Setters
+}

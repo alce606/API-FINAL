@@ -22,14 +22,15 @@ CREATE TABLE Usuario
    PRIMARY KEY (id)
 )
 GO
+INSERT Mensagem (nome, email, senha, nivelAcesso, foto, dataCadastro, statusUsuario)
+VALUES ('Fulan da Silva', 'fulano@email.com.br', 'MTIzNDU2Nzg=', 'ADMIN', NULL, GETDATE(), 'ATIVO')
 INSERT Usuario (nome, email, senha, nivelAcesso, foto, dataCadastro, statusUsuario)
-VALUES ('Fulan da Silva', 'fulao@email.com.br', 'MTIzNDU2Nzg=', 'ADMIN', NULL, GETDATE(), 'ATIVO')
+VALUES ('Ordnael Zurc', 'ordnael@email.com.br', 'MTIzNDU2Nzg=', 'ADMIN', NULL, GETDATE(), 'ATIVO')
 INSERT Usuario (nome, email, senha, nivelAcesso, foto, dataCadastro, statusUsuario)
 VALUES ('Beltrana de Sá', 'beltrana@email.com.br', 'MTIzNDU2Nzg=', 'USER', NULL, GETDATE(), 'ATIVO')
 INSERT Usuario (nome, email, senha, nivelAcesso, foto, dataCadastro, statusUsuario)
 VALUES ('Sicrana de Oliveira', 'sicrana@email.com.br', 'MTIzNDU2Nzg=', 'USER', NULL, GETDATE(), 'INATIVO')
-INSERT Usuario (nome, email, senha, nivelAcesso, foto, dataCadastro, statusUsuario)
-VALUES ('Ordnael Zurc', 'ordnael@email.com.br', 'MTIzNDU2Nzg=', 'USER', NULL, GETDATE(), 'TROCAR_SENHA')
+
 GO
 
 CREATE TABLE Categoria
@@ -40,26 +41,38 @@ CREATE TABLE Categoria
 	PRIMARY KEY(id)
 )
 GO
+INSERT Categoria (nome) VALUES ('Almoço Beneficente')
+INSERT Categoria (nome) VALUES ('Jantar Solidário')
+INSERT Categoria (nome) VALUES ('Bazar')
+INSERT Categoria (nome) VALUES ('Festa Típica')
+INSERT Categoria (nome) VALUES ('Caminhada')
+INSERT Categoria (nome) VALUES ('Palestra')
+INSERT Categoria (nome) VALUES ('Outro')
+
 
 CREATE TABLE Evento
 (
 	id			 INT		    IDENTITY,
 	nome	     VARCHAR(100)	NOT NULL,
 	descricao	 VARCHAR(400)	NOT NULL,
-	localEnvento VARCHAR(100)	NOT NULL,
-	cep			 CHAR(8)		NOT NULL,
-	numero		 VARCHAR(10)	NOT NULL,
-	complemento	 VARCHAR(50)	NOT NULL,
+	localEvento  VARCHAR(100)	NOT NULL,
+	cep			 CHAR(8)			NULL,
+	numero		 VARCHAR(10)		NULL,
+	complemento	 VARCHAR(50)		NULL,
 	dataEvento	 DATE 			NOT NULL,
+	horaEvento	 CHAR(5)			NULL,
 	periodo		 VARCHAR(20)	NOT NULL,
-	foto		 VARBINARY(max) NULL,
-	preco		 DECIMAL(8,2)	NULL,
-	dataCadastro SMALLDATETIME	NOT NULL,
-	categoria_id INT			NOT NULL,
-	statusEvento VARCHAR(10)	NOT NULL, -- ATIVO, CANCELADO ou INATIVO
+	foto				VARBINARY(max)		NULL,
+	precoEntrada		DECIMAL(8,2)		NULL,
+	totalParticipantes	INT					NULL,
+	dataCadastro		SMALLDATETIME	NOT NULL,
+	usuario_id			INT			   NOT NULL,
+	categoria_id		INT				NOT NULL,
+	statusEvento		VARCHAR(10)		NOT NULL, -- ATIVO, CONCLUÍDO, CANCELADO ou INATIVO
 
 	PRIMARY KEY (id),
-	FOREIGN KEY (categoria_id) REFERENCES Categoria (id)
+	FOREIGN KEY (categoria_id) REFERENCES Categoria (id),
+	FOREIGN KEY (usuario_id) REFERENCES Usuario (id)
 )
 GO
 
@@ -67,17 +80,28 @@ CREATE TABLE Mensagem
 (
 	id	            INT			  IDENTITY,
 	dataMensagem    SMALLDATETIME NOT NULL,
-	emissor			VARCHAR(100)  NOT NULL,
+	Nome			VARCHAR(100)  NOT NULL,
 	email 	        VARCHAR(100)  NOT NULL,
 	telefone	    VARCHAR(20)       NULL,
 	texto 	        VARCHAR(400)  NOT NULL,
 	usuario_id		INT			  NOT NULL,
+	resposta VARCHAR (500)  NULL,
 	statusMensagem  VARCHAR(10)   NOT NULL, -- ATIVO ou INATIVO
 
 	PRIMARY KEY (id),
 	FOREIGN KEY (usuario_id) REFERENCES Usuario (id)
 )
 GO
+
+CREATE TABLE PasswordResetToken
+( 
+   id            INT			IDENTITY,
+   token         VARCHAR(100)	NOT NULL,
+   email         VARCHAR(100)	NOT NULL,
+   expiration	 SMALLDATETIME	NOT NULL,
+
+   PRIMARY KEY (id)
+)
 
 CREATE TABLE Presenca
 (
@@ -95,15 +119,17 @@ CREATE TABLE Presenca
 SELECT * FROM Usuario
 SELECT * FROM Mensagem
 SELECT * FROM Categoria
+SELECT * FROM Evento
+SELECT * FROM Presenca
 
+select * from PasswordResetToken
 
-
-
+drop table Mensagem
 
 
 UPDATE Usuario
-SET senha = '123456789'
-WHERE email = 'fulao@email.com.br';
+SET senha = 'MTIzNDU2Nzg='
+WHERE email = 'fulano@email.com.br';
 
 
 

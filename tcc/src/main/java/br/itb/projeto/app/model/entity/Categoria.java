@@ -1,7 +1,10 @@
 package br.itb.projeto.app.model.entity;
 
-import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "Categoria")
@@ -12,22 +15,7 @@ public class Categoria {
     private long id;
 
     private String nome;
-
-    @Column(columnDefinition = "TEXT")
-    private String descricao;
-
-    @Column(name = "data_criacao")
-    private LocalDateTime dataCriacao;
-
-    @Column(name = "status_categoria")
-    private boolean statusCategoria;
-
-    // Construtores
-    public Categoria() {
-        this.dataCriacao = LocalDateTime.now();
-        this.statusCategoria = true; // Ativo por padrão
-    }
-
+   
     // Getters e Setters
     public long getId() {
         return id;
@@ -45,27 +33,4 @@ public class Categoria {
         this.nome = nome;
     }
 
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
-
-    public LocalDateTime getDataCriacao() {
-        return dataCriacao;
-    }
-
-    public void setDataCriacao(LocalDateTime dataCriacao) {
-        this.dataCriacao = dataCriacao;
-    }
-
-    public boolean isStatusCategoria() {
-        return statusCategoria;
-    }
-
-    public void setStatusCategoria(boolean statusCategoria) {
-        this.statusCategoria = statusCategoria;
-    }
 }

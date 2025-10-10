@@ -16,198 +16,220 @@ import jakarta.transaction.Transactional;
 @Service
 public class UsuarioService {
 
-	private UsuarioRepository usuarioRepository;
+    private UsuarioRepository usuarioRepository;
 
-	public UsuarioService(UsuarioRepository usuarioRepository) {
-		super();
-		this.usuarioRepository = usuarioRepository;
-	}
+    public UsuarioService(UsuarioRepository usuarioRepository) {
+        this.usuarioRepository = usuarioRepository;
+    }
 
-	private final String SENHA_PADRAO = "12345678";
+    public Usuario findById(long id) {
+        Optional<Usuario> usuario = usuarioRepository.findById(id);
+        return usuario.orElse(null);
+    }
 
-	public Usuario findById(long id) {
+    public List<Usuario> findAll() {
+        return usuarioRepository.findAll();
+    }
 
-		Optional<Usuario> usuario = usuarioRepository.findById(id);
+    public List<Usuario> findAllByStatus(String status) {
+        return usuarioRepository.findByStatusUsuario(status);
+    }
 
-		if (usuario.isPresent()) {
-			return usuario.get();
-		}
+    @Transactional
+    public Usuario login(String email, String senha) {
+        Usuario usuario = usuarioRepository.findByEmail(email);
 
-		return null;
-	}
+        if (usuario != null && !usuario.getStatusUsuario().equals("INATIVO")) {
+            byte[] decodedPass = Base64.getDecoder().decode(usuario.getSenha());
 
-	public List<Usuario> findAll() {
-		List<Usuario> usuarios = usuarioRepository.findAll();
-		return usuarios;
-	}
-	
-	public List<Usuario> findAllByStatus(String status) {
-		List<Usuario> usuarios = usuarioRepository.findByStatusUsuario(status);
-		return usuarios;
-	}
+            if (new String(decodedPass).equals(senha)) {
+                return usuario;
+            }
+        }
+        return null;
+    }
 
-	@Transactional
-	public Usuario login(String email, String senha) {
-		Usuario usuario = usuarioRepository.findByEmail(email);
+    public Usuario findByEmail(String email) {
+        return usuarioRepository.findByEmail(email);
+    }
 
-		if (usuario != null) {
-			if (!usuario.getStatusUsuario().equals("INATIVO")) {
-				byte[] decodedPass = Base64.getDecoder()
-												.decode(usuario.getSenha());
-				
-				if (new String(decodedPass).equals(senha)) {
-					return usuario;
-				}
-			}
-		}
-		return null;
-	}
+    @Transactional
+    public Usuario create(Usuario usuario) {
+        Usuario _usuario = usuarioRepository.findByEmail(usuario.getEmail());
+        if (_usuario == null) {
+            if (usuario.getSenha() == null || usuario.getSenha().isEmpty()) {
+                throw new IllegalArgumentException("Senha não pode ser vazia");
+            }
+            String senha = Base64.getEncoder().encodeToString(usuario.getSenha().getBytes());
+            usuario.setSenha(senha);
+            usuario.setDataCadastro(LocalDateTime.now());
+            usuario.setStatusUsuario("ATIVO");
 
-	public Usuario findByEmail(String email) {
-		Usuario usuario = usuarioRepository.findByEmail(email);
-		if (usuario != null) {
-			return usuario;
-		}
-		return null;
-	}
+            return usuarioRepository.save(usuario);
+        }
+        return null;
+    }
 
-	// A CONTA DE USUÁRIO SERÁ CRIADA COM UMA SENHA PADRÃO
-	// ELE DEVE ALTERAR NO PRIMEIRO ACESSO
-	@Transactional
-	public Usuario create(Usuario usuario) {
+    @Transactional
+    public Usuario save(Usuario usuario) {
+        Usuario _usuario = usuarioRepository.findByEmail(usuario.getEmail());
+        if (_usuario == null) {
+            String senha = Base64.getEncoder().encodeToString(usuario.getSenha().getBytes());
+            usuario.setSenha(senha);
+            usuario.setDataCadastro(LocalDateTime.now());
+            usuario.setStatusUsuario("ATIVO");
 
-		Usuario _usuario = usuarioRepository.findByEmail(usuario.getEmail());
+            return usuarioRepository.save(usuario);
+        }
+        return null;
+    }
 
-		if (_usuario == null) {
-			String senha = Base64.getEncoder()
-									.encodeToString(SENHA_PADRAO.getBytes());
+    @Transactional
+    public Usuario alterarSenha(String email, String novaSenha) {
+        Usuario _usuario = usuarioRepository.findByEmail(email);
 
-			usuario.setSenha(senha);
-			usuario.setDataCadastro(LocalDateTime.now());
-			usuario.setStatusUsuario("TROCAR_SENHA");
+        if (_usuario != null) {
+            Usuario usuarioAtualizado = _usuario;
+            String senha = Base64.getEncoder().encodeToString(novaSenha.getBytes());
+            usuarioAtualizado.setSenha(senha);
+            usuarioAtualizado.setStatusUsuario("ATIVO");
+            usuarioAtualizado.setDataCadastro(LocalDateTime.now());
+            return usuarioRepository.save(usuarioAtualizado);
+        }
+        return null;
+    }
 
-			return usuarioRepository.save(usuario);
-		}
-		return null;
+    @Transactional
+    public Usuario editar(MultipartFile file, long id, Usuario usuario) {
+        Optional<Usuario> _usuario = usuarioRepository.findById(id);
+        
+        if (_usuario.isPresent()) {
+            Usuario usuarioAtualizado = _usuario.get();
+            usuarioAtualizado.setNome(usuario.getNome());
 
-	}
+            if (file != null && file.getSize() > 0) {
+                try {
+                    usuarioAtualizado.setFoto(file.getBytes());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+            return usuarioRepository.save(usuarioAtualizado);
+        }
+        return null;
+    }
 
-	// A CONTA DE USUÁRIO SERÁ CRIADA COM SENHA DEFINIDA POR ELE
-	@Transactional
-	public Usuario save(Usuario usuario) {
+    // Adicionando o método alterarUsuario
+    @Transactional
+    public Usuario alterarUsuario(long id, Usuario usuario, MultipartFile file) {
+        Optional<Usuario> _usuario = usuarioRepository.findById(id);
 
-		Usuario _usuario = usuarioRepository.findByEmail(usuario.getEmail());
+        if (_usuario.isPresent()) {
+            Usuario usuarioAtualizado = _usuario.get();
 
-		if (_usuario == null) {
+            if (usuario.getNome() != null && !usuario.getNome().isEmpty()) {
+                usuarioAtualizado.setNome(usuario.getNome());
+            }
 
-			String senha = Base64.getEncoder()
-									.encodeToString(usuario.getSenha().getBytes());
+            if (usuario.getEmail() != null && !usuario.getEmail().isEmpty()) {
+                usuarioAtualizado.setEmail(usuario.getEmail());
+            }
 
-			usuario.setSenha(senha);
-			usuario.setDataCadastro(LocalDateTime.now());
-			usuario.setStatusUsuario("ATIVO");
+            if (usuario.getSenha() != null && !usuario.getSenha().isEmpty()) {
+                String senhaCodificada = Base64.getEncoder().encodeToString(usuario.getSenha().getBytes());
+                usuarioAtualizado.setSenha(senhaCodificada);
+            }
 
-			return usuarioRepository.save(usuario);
-		}
-		return null;
-	}
-	
-	@Transactional
-	public Usuario alterarSenha(long id, Usuario usuario) {
-		Optional<Usuario> _usuario = usuarioRepository.findById(id);
+            if (usuario.getNivelAcesso() != null) {
+                usuarioAtualizado.setNivelAcesso(usuario.getNivelAcesso());
+            }
 
-		if (_usuario.isPresent()) {
-			Usuario usuarioAtualizado = _usuario.get();
-			String senha = Base64.getEncoder()
-						.encodeToString(usuario.getSenha().getBytes());
+            if (usuario.getStatusUsuario() != null && !usuario.getStatusUsuario().isEmpty()) {
+                usuarioAtualizado.setStatusUsuario(usuario.getStatusUsuario());
+            }
 
-			usuarioAtualizado.setSenha(senha);
-			usuarioAtualizado.setDataCadastro(LocalDateTime.now());
-			usuarioAtualizado.setStatusUsuario("ATIVO");
+            if (file != null && file.getSize() > 0) {
+                try {
+                    usuarioAtualizado.setFoto(file.getBytes());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
 
-			return usuarioRepository.save(usuarioAtualizado);
-		}
-		return null;
-	}
-	
+            usuarioAtualizado.setDataCadastro(LocalDateTime.now());
+            return usuarioRepository.save(usuarioAtualizado);
+        }
+        return null;
+    }
 
-	@Transactional
-	public Usuario editar(MultipartFile file, long id, Usuario usuario) {
-		Optional<Usuario> _usuario = usuarioRepository.findById(id);
+    @Transactional
+    public Usuario inativar(long id) {
+        Optional<Usuario> _usuario = usuarioRepository.findById(id);
 
-		if (_usuario.isPresent()) {
-			Usuario usuarioAtualizado = _usuario.get();
-		
-			usuarioAtualizado.setNome(usuario.getNome());
-			usuarioAtualizado.setNivelAcesso(usuario.getNivelAcesso());
-			
-			if (file != null && file.getSize() > 0) {
-				try {
-					usuarioAtualizado.setFoto(file.getBytes());
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
-			} 
+        if (_usuario.isPresent()) {
+            Usuario usuarioAtualizado = _usuario.get();
+            usuarioAtualizado.setStatusUsuario("INATIVO");
+            usuarioAtualizado.setDataCadastro(LocalDateTime.now());
+            return usuarioRepository.save(usuarioAtualizado);
+        }
+        return null;
+    }
 
-			return usuarioRepository.save(usuarioAtualizado);
-		}
-		return null;
-	}
+    @Transactional
+    public Usuario reativar(long id) {
+        Optional<Usuario> _usuario = usuarioRepository.findById(id);
 
-	
-	@Transactional
-	public Usuario inativar(long id) {
-		Optional<Usuario> _usuario = usuarioRepository.findById(id);
+        if (_usuario.isPresent()) {
+            Usuario usuarioAtualizado = _usuario.get();
+            usuarioAtualizado.setStatusUsuario("ATIVO");
+            usuarioAtualizado.setDataCadastro(LocalDateTime.now());
+            return usuarioRepository.save(usuarioAtualizado);
+        }
+        return null;
+    }
 
-		if (_usuario.isPresent()) {
-			Usuario usuarioAtualizado = _usuario.get();
-			String senha = Base64.getEncoder().encodeToString(SENHA_PADRAO.getBytes());
+    @Transactional
+    public boolean deleteById(long id) {
+        Optional<Usuario> _usuario = usuarioRepository.findById(id);
 
-			usuarioAtualizado.setSenha(senha);
-			usuarioAtualizado.setDataCadastro(LocalDateTime.now());
-			usuarioAtualizado.setStatusUsuario("INATIVO");
+        if (_usuario.isPresent()) {
+            usuarioRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
 
-			return usuarioRepository.save(usuarioAtualizado);
-		}
-		return null;
-	}
+    @Transactional
+    public Usuario alterarNome(long id, String novoNome) {
+        Optional<Usuario> _usuario = usuarioRepository.findById(id);
 
-	@Transactional
-	public Usuario reativar(long id) {
-		Optional<Usuario> _usuario = usuarioRepository.findById(id);
+        if (_usuario.isPresent()) {
+            Usuario usuarioAtualizado = _usuario.get();
+            usuarioAtualizado.setNome(novoNome);
+            usuarioAtualizado.setDataCadastro(LocalDateTime.now());
+            return usuarioRepository.save(usuarioAtualizado);
+        }
+        return null;
+    }
 
-		if (_usuario.isPresent()) {
-			Usuario usuarioAtualizado = _usuario.get();
-			String senha = Base64.getEncoder()
-						.encodeToString(SENHA_PADRAO.getBytes());
+    @Transactional
+    public Usuario alterarNomeEmail(long id, String nome, String email) {
+        Optional<Usuario> _usuario = usuarioRepository.findById(id);
 
-			usuarioAtualizado.setSenha(senha);
-			usuarioAtualizado.setDataCadastro(LocalDateTime.now());
-			usuarioAtualizado.setStatusUsuario("ATIVO");
+        if (_usuario.isPresent()) {
+            Usuario usuarioAtualizado = _usuario.get();
 
-			return usuarioRepository.save(usuarioAtualizado);
-		}
-		return null;
-	}
+            if (nome != null && !nome.isEmpty()) {
+                usuarioAtualizado.setNome(nome);
+            }
 
-	@Transactional
-	public Usuario resetarSenha(long id) {
-		Optional<Usuario> _usuario = usuarioRepository.findById(id);
+            if (email != null && !email.isEmpty()) {
+                usuarioAtualizado.setEmail(email);
+            }
 
-		if (_usuario.isPresent()) {
-			Usuario usuarioAtualizado = _usuario.get();
-			String senha = Base64.getEncoder()
-						.encodeToString(SENHA_PADRAO.getBytes());
-
-			usuarioAtualizado.setSenha(senha);
-			usuarioAtualizado.setDataCadastro(LocalDateTime.now());
-			usuarioAtualizado.setStatusUsuario("TROCAR_SENHA");
-
-			return usuarioRepository.save(usuarioAtualizado);
-		}
-		return null;
-	}
-
-
-
+            usuarioAtualizado.setDataCadastro(LocalDateTime.now());
+            return usuarioRepository.save(usuarioAtualizado);
+        }
+        return null;
+    }
 }

@@ -1,0 +1,5 @@
+package br.itb.projeto.app.model.entity;
+
+public class PasswordResetToken {
+
+}

@@ -367,7 +367,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_ge7S0APiEfC2f6ehm7dRUg" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_SmnvQIi1EfCV1d3rq1jcAQ" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_gQ9vzAPiEfC2f6ehm7dRUg"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_YdNBAJkwEfC3e5hIJbRJDA" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_gQ9vzAPiEfC2f6ehm7dRUg"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_ge7S0QPiEfC2f6ehm7dRUg" elementId="group.edit" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -375,8 +375,8 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_ge754APiEfC2f6ehm7dRUg" elementId="org.eclipse.ui.workbench.edit">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_Smo9YIi1EfCV1d3rq1jcAQ" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.png" tooltip="Undo" enabled="false" command="_gQ7TRAPiEfC2f6ehm7dRUg"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_SmpkcIi1EfCV1d3rq1jcAQ" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.png" tooltip="Redo" enabled="false" command="_gQ76SgPiEfC2f6ehm7dRUg"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_YdTHoJkwEfC3e5hIJbRJDA" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.png" tooltip="Undo" enabled="false" command="_gQ7TRAPiEfC2f6ehm7dRUg"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_YdTusJkwEfC3e5hIJbRJDA" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.png" tooltip="Redo" enabled="false" command="_gQ76SgPiEfC2f6ehm7dRUg"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_ge754QPiEfC2f6ehm7dRUg" elementId="additions" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -397,7 +397,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_ge755QPiEfC2f6ehm7dRUg" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_SmqLgIi1EfCV1d3rq1jcAQ" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" enabled="false" type="Check" command="_gQ9vhwPiEfC2f6ehm7dRUg"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_YdU80JkwEfC3e5hIJbRJDA" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" enabled="false" type="Check" command="_gQ9vhwPiEfC2f6ehm7dRUg"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_ge755gPiEfC2f6ehm7dRUg" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>

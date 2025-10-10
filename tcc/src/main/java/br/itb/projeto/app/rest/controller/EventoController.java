@@ -4,10 +4,20 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import br.itb.projeto.app.model.entity.Evento;
 import br.itb.projeto.app.rest.exception.ResourceNotFoundException;
+import br.itb.projeto.app.rest.response.MessageResponse;
 import br.itb.projeto.app.service.EventoService;
 
 @RestController
@@ -46,4 +56,27 @@ public class EventoController {
         Evento _evento = eventoService.save(evento);
         return ResponseEntity.ok().body("Evento cadastrado com sucesso!");
     }
+    
+    @PostMapping("/create")
+	public ResponseEntity<?> create(
+			@RequestParam(required = false) MultipartFile file,
+			@ModelAttribute Evento evento) {
+
+		eventoService.create(file, evento);
+
+		return ResponseEntity.ok()
+				.body(new MessageResponse("Evento cadastrado com sucesso!"));
+	}
+    
+    @PutMapping("/alterar/{id}")
+	public ResponseEntity<?> create(
+			@PathVariable Long id,
+			@RequestParam(required = false) MultipartFile file,
+			@ModelAttribute Evento evento) {
+
+		eventoService.alterar(file, id, evento);
+
+		return ResponseEntity.ok()
+				.body(new MessageResponse("Evento cadastrado com sucesso!"));
+	}
 }

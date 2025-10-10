@@ -1,7 +1,17 @@
 package br.itb.projeto.app.model.entity;
 
-import jakarta.persistence.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "Evento")
@@ -10,107 +20,171 @@ public class Evento {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String nome;
-
-    @Column(columnDefinition = "TEXT")
     private String descricao;
+    private String localEvento;
+    
+    private String cep;
+    private String numero;
+    private String complemento;
 
-    private String local;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+    private LocalDate dataEvento;
+    private String horaEvento;
+    private String periodo;
+    
+    private byte[] foto;
+    private double precoEntrada;
+   
+    private int totalParticipantes;
+    private LocalDateTime dataCadastro;
 
-    private LocalDateTime dataHora;
-
-    private String imagem;
-
-    @Column(name = "status_evento")
-    private boolean statusEvento;
-
-    // Relacionamento com Categoria
+    @ManyToOne
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuario;
+    
     @ManyToOne
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
-    // Relacionamento com Usuario (organizador)
-    @ManyToOne
-    @JoinColumn(name = "organizador_id")
-    private Usuario organizador;
+    private String statusEvento;
 
-    // Construtor padrão
-    public Evento() {
-        this.statusEvento = true;
-    }
+	public Long getId() {
+		return id;
+	}
 
-    // Getters e Setters
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    public Long getId() {
-        return id;
-    }
+	public String getNome() {
+		return nome;
+	}
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
 
-    public String getNome() {
-        return nome;
-    }
+	public String getDescricao() {
+		return descricao;
+	}
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+	public void setDescricao(String descricao) {
+		this.descricao = descricao;
+	}
 
-    public String getDescricao() {
-        return descricao;
-    }
+	public String getLocalEvento() {
+		return localEvento;
+	}
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
+	public void setLocalEvento(String localEvento) {
+		this.localEvento = localEvento;
+	}
 
-    public String getLocal() {
-        return local;
-    }
+	public String getCep() {
+		return cep;
+	}
 
-    public void setLocal(String local) {
-        this.local = local;
-    }
+	public void setCep(String cep) {
+		this.cep = cep;
+	}
 
-    public LocalDateTime getDataHora() {
-        return dataHora;
-    }
+	public String getNumero() {
+		return numero;
+	}
 
-    public void setDataHora(LocalDateTime dataHora) {
-        this.dataHora = dataHora;
-    }
+	public void setNumero(String numero) {
+		this.numero = numero;
+	}
 
-    public String getImagem() {
-        return imagem;
-    }
+	public String getComplemento() {
+		return complemento;
+	}
 
-    public void setImagem(String imagem) {
-        this.imagem = imagem;
-    }
+	public void setComplemento(String complemento) {
+		this.complemento = complemento;
+	}
 
-    public boolean isStatusEvento() {
-        return statusEvento;
-    }
+	public LocalDate getDataEvento() {
+		return dataEvento;
+	}
 
-    public void setStatusEvento(boolean statusEvento) {
-        this.statusEvento = statusEvento;
-    }
+	public void setDataEvento(LocalDate dataEvento) {
+		this.dataEvento = dataEvento;
+	}
 
-    public Categoria getCategoria() {
-        return categoria;
-    }
+	public String getHoraEvento() {
+		return horaEvento;
+	}
 
-    public void setCategoria(Categoria categoria) {
-        this.categoria = categoria;
-    }
+	public void setHoraEvento(String horaEvento) {
+		this.horaEvento = horaEvento;
+	}
 
-    public Usuario getOrganizador() {
-        return organizador;
-    }
+	public String getPeriodo() {
+		return periodo;
+	}
 
-    public void setOrganizador(Usuario organizador) {
-        this.organizador = organizador;
-    }
+	public void setPeriodo(String periodo) {
+		this.periodo = periodo;
+	}
+
+	public byte[] getFoto() {
+		return foto;
+	}
+
+	public void setFoto(byte[] foto) {
+		this.foto = foto;
+	}
+
+	public double getPrecoEntrada() {
+		return precoEntrada;
+	}
+
+	public void setPrecoEntrada(double precoEntrada) {
+		this.precoEntrada = precoEntrada;
+	}
+
+	
+
+	public int getTotalParticipantes() {
+		return totalParticipantes;
+	}
+
+	public void setTotalParticipantes(int totalParticipantes) {
+		this.totalParticipantes = totalParticipantes;
+	}
+
+	public LocalDateTime getDataCadastro() {
+		return dataCadastro;
+	}
+
+	public void setDataCadastro(LocalDateTime dataCadastro) {
+		this.dataCadastro = dataCadastro;
+	}
+
+	public Usuario getUsuario() {
+		return usuario;
+	}
+
+	public void setUsuario(Usuario usuario) {
+		this.usuario = usuario;
+	}
+
+	public Categoria getCategoria() {
+		return categoria;
+	}
+
+	public void setCategoria(Categoria categoria) {
+		this.categoria = categoria;
+	}
+
+	public String getStatusEvento() {
+		return statusEvento;
+	}
+
+	public void setStatusEvento(String statusEvento) {
+		this.statusEvento = statusEvento;
+	}
+   
 }
