@@ -1,5 +1,6 @@
 package br.itb.projeto.app.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -48,6 +49,7 @@ public class MensagemService {
             mensagem.setDataMensagem(novaMensagem.getDataMensagem());
             mensagem.setUsuario(novaMensagem.getUsuario());
             mensagem.setResposta(novaMensagem.getResposta());
+            mensagem.setDataResposta(LocalDateTime.now());
             return mensagemRepository.save(mensagem);
         }).orElse(null);
     }

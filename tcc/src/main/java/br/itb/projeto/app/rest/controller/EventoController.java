@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -58,25 +59,35 @@ public class EventoController {
     }
     
     @PostMapping("/create")
-	public ResponseEntity<?> create(
-			@RequestParam(required = false) MultipartFile file,
-			@ModelAttribute Evento evento) {
+    public ResponseEntity<?> create(
+            @RequestParam(required = false) MultipartFile file,
+            @ModelAttribute Evento evento) {
 
-		eventoService.create(file, evento);
+        eventoService.create(file, evento);
 
-		return ResponseEntity.ok()
-				.body(new MessageResponse("Evento cadastrado com sucesso!"));
-	}
+        return ResponseEntity.ok()
+                .body(new MessageResponse("Evento cadastrado com sucesso!"));
+    }
     
     @PutMapping("/alterar/{id}")
-	public ResponseEntity<?> create(
-			@PathVariable Long id,
-			@RequestParam(required = false) MultipartFile file,
-			@ModelAttribute Evento evento) {
+    public ResponseEntity<?> alterar(
+            @PathVariable Long id,
+            @RequestParam(required = false) MultipartFile file,
+            @ModelAttribute Evento evento) {
 
-		eventoService.alterar(file, id, evento);
+        eventoService.alterar(file, id, evento);
 
-		return ResponseEntity.ok()
-				.body(new MessageResponse("Evento cadastrado com sucesso!"));
-	}
+        return ResponseEntity.ok()
+                .body(new MessageResponse("Evento alterado com sucesso!"));
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        boolean deleted = eventoService.delete(id);
+        if (deleted) {
+            return ResponseEntity.ok().body(new MessageResponse("Evento deletado com sucesso!"));
+        } else {
+            throw new ResourceNotFoundException("Evento não encontrado para exclusão!");
+        }
+    }
 }

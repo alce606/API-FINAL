@@ -36,9 +36,10 @@ public class MensagemController {
         return ResponseEntity.ok("Mensagem enviada com sucesso!");
     }
 
-    @PutMapping("/update/{id}")
-    public ResponseEntity<Mensagem> update(@PathVariable long id, @RequestBody Mensagem novaMensagem) {
-        Mensagem atualizada = mensagemService.update(id, novaMensagem);
+    @PutMapping("/responder/{id}")
+    public ResponseEntity<Mensagem> update(@PathVariable long id, @RequestBody Mensagem mensagem) {
+    	System.out.println(mensagem);
+        Mensagem atualizada = mensagemService.update(id, mensagem);
         return atualizada != null ? ResponseEntity.ok(atualizada) : ResponseEntity.notFound().build();
     }
 

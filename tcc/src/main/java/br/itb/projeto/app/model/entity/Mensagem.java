@@ -25,8 +25,11 @@ public class Mensagem {
     @Column(nullable = false, length = 400)
     private String texto;
 
-    @Column(nullable = false, length = 500)
+    @Column(nullable = true, length = 500)
     private String resposta;
+    
+    @Column(nullable = true)
+    private LocalDateTime dataResposta;
 
     @Column(nullable = false, length = 10)
     private String statusMensagem;
@@ -92,8 +95,16 @@ public class Mensagem {
     public void setResposta(String resposta) {
         this.resposta = resposta;
     }
+    
+    public LocalDateTime getDataResposta() {
+		return dataResposta;
+	}
 
-    public String getStatusMensagem() {
+	public void setDataResposta(LocalDateTime dataResposta) {
+		this.dataResposta = dataResposta;
+	}
+
+	public String getStatusMensagem() {
         return statusMensagem;
     }
 
@@ -108,4 +119,13 @@ public class Mensagem {
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
     }
+
+	@Override
+	public String toString() {
+		return "Mensagem [dataMensagem=" + dataMensagem + ", nome=" + nome + ", email=" + email + ", telefone="
+				+ telefone + ", texto=" + texto + ", resposta=" + resposta + ", dataResposta=" + dataResposta
+				+ ", statusMensagem=" + statusMensagem + ", usuario=" + usuario + "]";
+	}
+    
+    
 }
